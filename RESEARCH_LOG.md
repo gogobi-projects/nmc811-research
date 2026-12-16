@@ -66,3 +66,14 @@ The [80% sweep](data/local48_1C_80pct.zip) and [64-point traces](data/local64_1C
 At 60% starting charge, the PC ran 0.5C for 720 s and 1.5C for 240 s, holding nominal discharged capacity equal to the reference 1C, 360 s pulse. At each rate the 0.5x, 1x and 2x diffusivity pairs yielded one downward crossing. Compared with matched 1C runs, crossings occurred 132.33–167.54 s earlier at 0.5C and 50.89–57.87 s later at 1.5C. The fixed 1C equation overpredicted the 0.5C times by 129.47–164.64 s and underpredicted the 1.5C times by 53.64–60.76 s. Current and pulse duration both change in this design. Three sampled diffusivities per added rate support a transfer check but leave the intervening curve shape unresolved.
 
 The [rate-transfer table](outputs/rate_transfer_anchors.csv) can be regenerated with `.venv/Scripts/python outputs/rate_transfer_anchors.py`. The [draft results paragraph](outputs/results_draft.md) and [Figure 1](outputs/soc_contrasts.pdf) cover the completed starting-charge comparison.
+
+## 2026-12-15 | Full discharge-rate transfer curves
+
+The local PC completed 26 new distribution pairs. Together with the six earlier pairs, the two added rates each span all 16 diffusivities at 60% starting charge. All 32 traces had exactly one downward crossing in the one-hour rest. At every matched factor the ordering was 0.5C first, followed by 1C and then 1.5C.
+
+| Rate | Pulse (s) | Slope (s) | Offset (s) | Fixed 1C RMSE (s) | Refit RMSE (s) | Leave-one-out RMSE (s) | Three-factor fit evaluated on 13 new factors, RMSE (s) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 0.5C | 720 | 931.386 | -268.175 | 149.75 | 5.32 | 6.86 | 6.40 |
+| 1.5C | 240 | 959.975 | -91.580 | 54.39 | 0.83 | 1.06 | 1.01 |
+
+The equation is t = slope/x + offset. One set of coefficients transfers poorly across these pulse protocols. The same functional form with rate-specific coefficients predicts held-out simulated diffusivities more accurately, especially at 1.5C. The scope is the tested diffusivity interval and protocols. For reproduction, run outputs/analyze_rate_sweep.py and outputs/plot_rate_errors.py using the project environment. The analysis combines the existing anchor archive and data/rate_transfer_interior.zip. [Full results](outputs/rate_sweep.csv) and [draft manuscript text](outputs/results_draft.md).
