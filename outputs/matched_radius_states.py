@@ -19,8 +19,8 @@ VARIABLES = {
 }
 
 
-def extract(sign):
-    sol, duration = solve_protocol(sign, rate=1, soc=.6, mesh=(15,48,36))
+def extract(sign, factor=1):
+    sol, duration = solve_protocol(sign, rate=1, soc=.6, mesh=(15,48,36), d_factor=factor)
     pieces = []
     for step, cycle in zip(("discharge","rest"), sol.cycles, strict=True):
         r = cycle["Positive particle sizes [m]"].entries[:,0,0]
