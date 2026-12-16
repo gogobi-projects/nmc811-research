@@ -77,3 +77,13 @@ The local PC completed 26 new distribution pairs. Together with the six earlier 
 | 1.5C | 240 | 959.975 | -91.580 | 54.39 | 0.83 | 1.06 | 1.01 |
 
 The equation is t = slope/x + offset. One set of coefficients transfers poorly across these pulse protocols. The same functional form with rate-specific coefficients predicts held-out simulated diffusivities more accurately, especially at 1.5C. The scope is the tested diffusivity interval and protocols. For reproduction, run outputs/analyze_rate_sweep.py and outputs/plot_rate_errors.py using the project environment. The analysis combines the existing anchor archive and data/rate_transfer_interior.zip. [Full results](outputs/rate_sweep.csv) and [draft manuscript text](outputs/results_draft.md).
+
+## 2026-12-15 | Measured 1C relaxation benchmark
+
+Three LG M50 cells were fully charged and rested before their measured 5 A discharge to 2.5 V (step 17) and two-hour rest (step 18). The standard single-size, isothermal Chen2020 DFN in PyBaMM 26.4.4 was initialized at 100% SOC and 25 °C. It assumes an equilibrated initial state. Each simulation used its own recorded discharge current, linearly interpolated with the first sample extended to time zero, and stopped drawing current at the measured interruption time. The measured chamber temperatures averaged about 26.9 °C during rest. No parameter fitting or voltage alignment was applied.
+
+The simulations were already 157–168 mV high at measured cutoff. Over the following two hours they overpredicted absolute voltage in every cell, with RMSE of 84–100 mV. The first-minute RMSE was 128–151 mV. Scores use model minus measured voltage on a uniform one-second grid beginning at 1 s after interruption. Measured voltages are linearly interpolated onto this grid to give equal weight to equal durations. This is a benchmark of an untuned baseline on published parameterization-study data. It does not directly measure the crossover between hypothetical distributions.
+
+[Figure](outputs/chen_1C_benchmark.pdf) · [Error table](outputs/chen_1C_errors.csv) · [Analysis script](outputs/chen_1C_benchmark.py). Reproduce with `.venv/Scripts/python outputs/chen_1C_benchmark.py`.
+
+**Data attribution.** Chang-Hui Chen, Ferran Brosa Planella, Kieran O'Regan, Dominika Gastol, W. Dhammika Widanage and Emma Kendrick (2020), experimental data for *Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models*. The three original CSVs are bundled without changes in data/Chen2020_validation.zip. The plot and scores are derived here. [Dataset](https://doi.org/10.5281/zenodo.4032561) · [CC BY 4.0 license](https://creativecommons.org/licenses/by/4.0/) · [Paper](https://doi.org/10.1149/1945-7111/ab9050).
