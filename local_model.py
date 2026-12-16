@@ -15,7 +15,7 @@ def mix(x, sign, exp=np.exp):
         return exp(-0.5*((x-center)/0.10)**2) / (0.10*np.sqrt(2*np.pi))
     return 0.75*peak(1-0.15*sign) + 0.25*peak(1+0.45*sign)
 
-def simulate(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False):
+def solve_protocol(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False):
     nx, nr, nsize = mesh
     p = pybamm.ParameterValues("Chen2020")
     p = pybamm.get_size_distribution_parameters(p)
@@ -37,6 +37,11 @@ def simulate(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False):
     sol = sim.solve(initial_soc=soc)
     if len(sol.cycles)!=2 or abs(sol.cycles[0].t[-1]-duration)>1e-4 or abs(sol.t[-1]-duration-3600)>1e-4:
         raise RuntimeError("Early cutoff or incomplete run. Exclude the whole pair.")
+    return sol, duration
+
+
+def simulate(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False):
+    sol, duration = solve_protocol(sign, rate, soc, mesh, d_factor, tight)
     R = sol["Positive particle sizes [m]"].entries[:,0,0]*1e6
     weights = sol["X-averaged positive area-weighted particle-size distribution [m-1]"].entries[:,0]
     weights = weights/weights.sum()
