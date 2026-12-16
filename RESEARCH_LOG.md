@@ -136,3 +136,15 @@ At baseline cathode diffusivity and 60% initial SOC, twelve matched radii spanni
 ## Radial mesh and output sampling check for pulse-dependent lag
 
 At baseline diffusivity and 60% initial charge, six independent solves increased the radial mesh in both electrodes from 48 to 64 points and shortened the output interval from 1 to 0.5 s. The 36 size bins, 15 through-cell points per region and solver tolerances were held fixed. Across 12 matched middle-band radii, refined lags were 32.07–33.00 s at 0.5C, 33.07–33.82 s at 1C and 33.40–34.12 s at 1.5C. The maximum absolute change from the prior lag was 0.00342 s. Rescoring the same fine traces at 1 s intervals changed the lag by at most 0.00015 s. Both crossings were linearly interpolated. At every matched radius the lag increased, by 0.77–1.00 s from 0.5C to 1C and by 0.29–0.33 s from 1C to 1.5C. This checks sensitivity of the lag to the selected numerical changes; it does not establish a continuum error bound or separate current from pulse duration. [Per-radius results](outputs/lag_refinement.csv) · [Reproduction script](outputs/lag_refinement.py).
+
+## Fixed-duration countercheck
+
+All three currents were applied for 360 s from 60% starting SOC at baseline diffusivity, with the refined 64-point radial mesh and 0.5 s output. Each pair had one terminal downward crossing, followed by one upward concentration crossing at each of the 12 matched middle-band radii. The 1C rerun reproduced the prior refined lags within 0.01 s.
+
+| Rate | Nominal ending SOC | Terminal crossing (s into rest) | Lag across radii (s) |
+|---|---:|---:|---:|
+| 0.5C | 55% | 808.69 | 34.39–35.32 |
+| 1C | 50% | 810.92 | 33.07–33.82 |
+| 1.5C | 45% | 818.45 | 41.54–42.24 |
+
+With equal-duration pulses, the lag dropped by 1.32–1.59 s at every matched radius from 0.5C to 1C, then increased by 8.10–8.50 s from 1C to 1.5C. Thus the voltage-first ordering transfers across the two designs, while the monotonic lag trend in the equal-capacity design does not. Fixing duration changes discharged capacity and ending SOC with rate, leaving their contributions unresolved. [Per-radius data](outputs/fixed_duration_lag.csv) and [reproduction script](outputs/fixed_duration_lag.py).

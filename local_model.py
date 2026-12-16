@@ -15,7 +15,7 @@ def mix(x, sign, exp=np.exp):
         return exp(-0.5*((x-center)/0.10)**2) / (0.10*np.sqrt(2*np.pi))
     return 0.75*peak(1-0.15*sign) + 0.25*peak(1+0.45*sign)
 
-def solve_protocol(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False, period_s=1, outputs=None):
+def solve_protocol(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=False, period_s=1, outputs=None, pulse_s=None):
     nx, nr, nsize = mesh
     p = pybamm.ParameterValues("Chen2020")
     p = pybamm.get_size_distribution_parameters(p)
@@ -29,7 +29,7 @@ def solve_protocol(sign, rate=1, soc=0.8, mesh=(10,12,24), d_factor=1.0, tight=F
               D:p[D]*d_factor})
     model = pybamm.lithium_ion.DFN(options={"particle size":"distribution"})
     pts = dict(x_n=nx, x_s=nx, x_p=nx, r_n=nr, r_p=nr, R_n=nsize, R_p=nsize)
-    duration = int(round(360/rate))
+    duration = int(round(360/rate)) if pulse_s is None else pulse_s
     ex = pybamm.Experiment([f"Discharge at {rate}C for {duration} seconds or until 2.5 V",
                             "Rest for 3600 seconds"], period=f"{period_s} seconds")
     sim = pybamm.Simulation(model, parameter_values=p, experiment=ex, var_pts=pts,

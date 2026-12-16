@@ -3,12 +3,12 @@ from concurrent.futures import ProcessPoolExecutor
 from matched_radius_states import OUT, VARIABLES, MU, solve_protocol, crossing, np, pd
 
 
-def traces(rate, sign):
+def traces(rate, sign, pulse_s=None):
     radius = "Positive particle sizes [m]"
     c = VARIABLES["c"]
     v = "Voltage [V]"
     sol, duration = solve_protocol(sign, rate=rate, soc=.6, mesh=(15,64,36),
-                                   period_s=.5, outputs=[radius,c,v])
+                                   pulse_s=pulse_s, period_s=.5, outputs=[radius,c,v])
     rest = sol.cycles[1]
     r = rest[radius].entries[:,0,0]/MU
     keep = (r>=.7)&(r<1.3)
