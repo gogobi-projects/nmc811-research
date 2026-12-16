@@ -44,3 +44,19 @@ Reproduce the comparison from the repository root with one command.
 ```
 
 The complete raw archive is in data/local48_1C_40pct.zip. The per-factor comparison is in outputs/transfer40.csv. The next comparison is 80% starting SOC under the same 1C protocol, with the 60% equation evaluated before refitting.
+
+## 2026-12-15 | Three starting charges at 1C
+
+The 80% sweep adds 16 independent particle-distribution pairs at 48 radial points. Every trace pair yielded one downward crossing. Across all 16 matched diffusivity factors the crossing occurred earliest at 60%, then at 80%, and latest at 40%. Moving from 60% to 80% delayed the crossing by 2.00 to 4.12 s. Moving from 60% to 40% delayed it by 15.73 to 19.73 s. These three sampled charges establish the ordering for this simulated pulse. Locating a minimum between sampled charges would require additional runs.
+
+| Starting charge | Baseline crossing (s) | RMSE using fixed 60% equation (s) | Same-charge fit RMSE (s) | Same-charge leave-one-out RMSE (s) |
+|---:|---:|---:|---:|---:|
+| 40% | 829.02 | 17.90 | 2.05 | 2.62 |
+| 60% | 811.94 | 1.61 (training) | 1.61 | 2.06 |
+| 80% | 814.86 | 3.71 | 1.78 | 2.28 |
+
+The 80% fit was t = 953.847/x - 136.932 s. The 60% equation's mean signed error (observed minus predicted) at 80% was 3.19 s, and its maximum absolute error was 6.99 s.
+
+At baseline diffusivity we also repeated all three charges with 64 radial points. Refinement moved each absolute crossing about 1 s earlier. The 80%-minus-60% delay changed from 2.915 to 2.931 s, and the 40%-minus-60% delay from 17.081 to 17.115 s. This check supports the charge ordering at baseline diffusivity. Discretization error elsewhere in the sweep and physical accuracy remain separate questions.
+
+The [80% sweep](data/local48_1C_80pct.zip) and [64-point traces](data/local64_1C_D1_SOC.zip) are archived with the [per-factor transfer errors](outputs/transfer80.csv) and [mesh comparison](outputs/soc_mesh.csv). The next independent test is discharge-rate transfer at fixed 60% starting charge and fixed nominal discharged capacity. Pulse duration therefore varies with current.
