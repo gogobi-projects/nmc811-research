@@ -148,3 +148,7 @@ All three currents were applied for 360 s from 60% starting SOC at baseline diff
 | 1.5C | 45% | 818.45 | 41.54–42.24 |
 
 With equal-duration pulses, the lag dropped by 1.32–1.59 s at every matched radius from 0.5C to 1C, then increased by 8.10–8.50 s from 1C to 1.5C. Thus the voltage-first ordering transfers across the two designs, while the monotonic lag trend in the equal-capacity design does not. Fixing duration changes discharged capacity and ending SOC with rate, leaving their contributions unresolved. [Per-radius data](outputs/fixed_duration_lag.csv) and [reproduction script](outputs/fixed_duration_lag.py).
+
+## Prior-art comparison and manuscript positioning
+
+A targeted search covered many-particle voltage relaxation, NMC cathode particle-size distributions during rest, distribution skewness, and voltage crossover. Kirk et al. already connect distributions to slow LG M50 relaxation, the NCM811 rest-phase study compares distribution-dependent potential curves, and Šedajová et al. study interparticle communication. The manuscript therefore centers on the signed voltage crossing between mirrored, moment-matched distributions and its timing relative to concentration crossings at matched radii. No exact paired timing comparison was identified in this targeted set. Search coverage is insufficient to assert priority. The [introduction draft](outputs/introduction_draft.md) gives the source links, prediction and experimental boundary.
