@@ -21,6 +21,7 @@ grid = np.arange(1, 7201)
 fig, axes = plt.subplots(2, 3, figsize=(8, 4.8), sharex=True, sharey="row",
                          layout="constrained")
 rows = []
+rise_rows = []
 with ZipFile(out.parent / "data/Chen2020_validation.zip") as archive:
     for col, (cell, digest) in enumerate(checksums.items()):
         raw = archive.read(f"LGM50_cell{cell}.csv")
@@ -48,6 +49,16 @@ with ZipFile(out.parent / "data/Chen2020_validation.zip") as archive:
         pred = recovery["Voltage [V]"](t[-1] + grid)
         err = 1000*(pred-obs)
         assert np.isfinite(err).all()
+        measured_rise = 1000 * (obs - obs[0])
+        modeled_rise = 1000 * (pred - pred[0])
+        rise_error = modeled_rise - measured_rise
+        np.testing.assert_allclose(err, err[0] + rise_error, atol=1e-8)
+        rise_rows.append(dict(cell=f"LGM50_{cell}", offset_at_1s_mV=err[0],
+                              rise_error_at_60s_mV=rise_error[59],
+                              measured_rise_to_7200s_mV=measured_rise[-1],
+                              modeled_rise_to_7200s_mV=modeled_rise[-1],
+                              rise_error_at_7200s_mV=rise_error[-1],
+                              rise_RMSE_1_7200s_mV=np.sqrt(np.mean(rise_error**2))))
         cutoff = pulse["Voltage [V]"].entries[-1]
         rows.append(dict(cell=f"LGM50_{cell}", discharge_s=t[-1],
                          measured_cutoff_V=discharge["Voltage [V]"].iloc[-1],
@@ -71,3 +82,4 @@ axes[0,0].set_ylabel("Terminal voltage (V)")
 axes[1,0].set_ylabel("Model − measured (mV)")
 fig.savefig(out / "chen_1C_benchmark.pdf")
 pd.DataFrame(rows).to_csv(out / "chen_1C_errors.csv", index=False, float_format="%.6f")
+pd.DataFrame(rise_rows).to_csv(out / "chen_1C_recovery.csv", index=False, float_format="%.6f")
