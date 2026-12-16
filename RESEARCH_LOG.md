@@ -99,3 +99,18 @@ At 1C and 60% starting charge, we replayed particle distributions A and B at 0.5
 The sum reproduces the terminal difference to within 2.2e-10 mV over the three hour-long rest traces. This verifies bookkeeping, rather than physical accuracy. Terminal crossing times agree with archived traces within 0.003 s. Cathode surface OCP changes sign 0.235, 0.414 and 0.708 s after the terminal voltage gap, respectively, using linear interpolation of the one-second samples. At 1x the terminal gap decreases from +0.2473 to −0.2253 mV between 60 s before and 60 s after its crossing. The cathode surface OCP difference decreases from +0.2492 to −0.2239 mV over the same interval. At the crossing, the cathode surface OCP contributes +1.632 µV, cathode reaction overpotential +0.016 µV, and all other terms together −1.648 µV. The surface OCP reversal thus localizes the voltage crossover to the cathode in these simulations. Which particle radii contribute most to that reversal remains open.
 
 Reproduce with `.venv/Scripts/python outputs/voltage_components.py` followed by `.venv/Scripts/python outputs/plot_voltage_components.py`. [Figure](outputs/voltage_components.pdf) · [Summary](outputs/voltage_components_summary.csv) · [Signed differences at each second](data/voltage_components.csv.gz).
+
+## 2026-12-15 | Particle radii contributing to the baseline reversal
+
+For the 1C, 60% starting-charge, baseline-diffusivity pair, the surface OCP in each of 36 particle-size bins was averaged through the cathode thickness. Multiplying those potentials by the respective normalized particle surface-area fractions reconstructed each distribution's PyBaMM cathode OCP within 1e-9 V throughout rest. We attributed the **change** across the terminal crossing (811.937 s). For each bin we computed wA ΔUA − wB ΔUB, where ΔU is the change from 60 s before to 60 s after crossing. This quantity is invariant to an arbitrary common potential datum. The 36 terms summed to −0.473042 mV, agreeing with the separately exported cathode OCP change within 1e-7 mV.
+
+| Radius / reference radius | Contribution to change (mV) |
+|---|---:|
+| Below 0.7 | −0.384514 |
+| 0.7 to below 1.0 | +0.762920 |
+| 1.0 to below 1.3 | −1.067130 |
+| 1.3 and above | +0.215682 |
+
+The boundaries are midpoints between the four prescribed distribution peak centers. The 1.0–1.3 band made the largest downward contribution; the 0.7–1.0 band opposed it most strongly. The same ordering and signs held with half-windows of 30 and 120 s. In the symmetric decomposition of the 120 s change, the sum of (wA−wB)(ΔUA+ΔUB)/2 was −0.002150 mV and the sum of (wA+wB)(ΔUA−ΔUB)/2 was −0.470892 mV. Thus large reweighting contributions from different radii nearly cancel, while unequal recovery at matched radii accounts for most of the net decline under this accounting convention. The surface weights and the simulated recovery are coupled; these two arithmetic terms are not independent interventions.
+
+[Figure](outputs/radius_attribution.pdf) · [Per-bin values and sensitivity windows](outputs/radius_attribution.csv) · [Reproduction script](outputs/radius_attribution.py).
