@@ -30,3 +30,17 @@ The local runner preserves the reference notebook equations, mesh, solver tolera
 The first transfer check holds current and discharge duration fixed while lowering starting SOC to 40%. For the publication, quantify prediction error before refitting changed conditions, report missing or multiple crossings, and distinguish mesh sensitivity from model-fit error.
 
 At 40% starting SOC, the first Windows pair at 1C and x = 1 gave one crossing at 829.021191 s, 17.084 s later than the matched Windows 60% pair. The 60% fit predicts 813.797 s, underpredicting this case by 15.224 s. One factor cannot establish the shape of the 40% curve. The raw trace is in data/local48_1C_40pct_D1.zip.
+
+## 2026-12-15 | Starting-charge transfer at 1C
+
+The PC completed the remaining 15 pairs at 40% starting SOC. With the existing 1x pair, the sweep covers 16 factors from 0.5 to 2.0. All factors produced exactly one downward crossing during the 3600 s rest. The matched crossing delay relative to the 60% traces increased from 15.73 s at 0.5x to 19.73 s at 2x. At 1x the two crossings occurred at 829.02 s and 811.94 s, respectively.
+
+Applying the 60% equation directly to the 40% sweep underpredicted all 16 crossing times. Transfer RMSE was 17.90 s, mean underprediction was 17.75 s and maximum absolute error was 22.59 s. Refitting the same functional form at 40% gave t = 952.625/x - 121.221 s, fit RMSE 2.05 s and leave-one-factor-out RMSE 2.62 s. The offset-inverse form describes both simulated curves over this range, while its fitted coefficients depend on starting charge. The comparison holds nominal current, pulse duration, mesh and rest period fixed. Experimental validation and charge-specific mesh sensitivity remain open.
+
+Reproduce the comparison from the repository root with one command.
+
+```powershell
+.venv/Scripts/python outputs/transfer40.py
+```
+
+The complete raw archive is in data/local48_1C_40pct.zip. The per-factor comparison is in outputs/transfer40.csv. The next comparison is 80% starting SOC under the same 1C protocol, with the 60% equation evaluated before refitting.
