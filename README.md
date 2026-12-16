@@ -27,3 +27,5 @@ To generate a pair of voltage traces at 80% starting charge and baseline diffusi
 ```powershell
 .venv/Scripts/python run_local.py --rate 1 --soc 0.8 --factors 10
 ```
+
+[Conference manuscript (PDF)](manuscript/conference.pdf) · [Editable LaTeX source](manuscript/conference.tex). Compile from the manuscript directory with Tectonic.

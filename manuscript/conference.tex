@@ -1,0 +1,79 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{graphicx,amsmath,booktabs,url}
+\graphicspath{{../outputs/}}
+\title{Voltage Ordering Reverses Before Surface Concentration Ordering at Matched Particle Radii in Simulated NMC811 Cells}
+\author{\IEEEauthorblockN{Working manuscript}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two cathodes with the same mean particle radius and variance can reverse their voltage ordering during rest. We investigated this reversal in a many-particle Doyle--Fuller--Newman model using mirrored, surface-area-weighted cathode radius distributions. After a 1C pulse from 60\% starting charge, the terminal voltages crossed 812 s into rest. At that instant, population A still had lower surface lithium concentrations at every one of twelve matched middle-band radii. Those concentration differences crossed zero about 33 s later. Voltage decomposition localized the reversal to the cathode surface open-circuit potential. Equal-capacity and equal-duration pulses preserved the event order but gave different rate dependence of the lag. A three-cell benchmark identified substantial absolute relaxation-voltage error in the underlying single-size model. The paired crossover remains an experimental prediction.
+\end{abstract}
+\begin{IEEEkeywords}
+lithium-ion batteries, particle-size distribution, voltage relaxation, porous electrodes
+\end{IEEEkeywords}
+\section{Introduction}
+After a cell is disconnected, lithium can continue to redistribute within and between particles. Kirk et al.\ related slow relaxation in LG M50 cells to a distribution of particle sizes and fitted particle and diffusivity parameters to measured voltage profiles \cite{kirk}. Fath et al.\ compared discrete particle-size distributions in NCM811 cathodes and quantified their influence on rest potential and apparent diffusivity \cite{fath}. Experiments and simulations on faceted nickel-rich NMC particles also support interparticle communication during open-circuit rest after charge \cite{grey}.
+
+Here we compare two modeled cells whose cathode radius distributions are mirror images. We ask whether the terminal voltage ordering can reverse while particles of the same radius retain their surface concentration ordering. Terminal voltage is accessible experimentally; concentrations resolved by particle radius provide an internal test of how to interpret that voltage signal.
+\section{Model and event definitions}
+We used PyBaMM 26.4.4, the Chen2020 LG M50 parameter set \cite{chen}, and the DFN option for distributed particle sizes in both electrodes. Within each pair only the positive particle-size distribution changed. Let $z=R/R_0$, with $R_0=5.22$ $\mu$m, and let $g(z;m)$ denote a Gaussian density centered at $m$ with standard deviation 0.10. For $s=+1$ (A) and $s=-1$ (B), the area-weighted density on $0.1\le z\le1.9$ was proportional to
+\begin{equation}
+0.75g(z;1-0.15s)+0.25g(z;1+0.45s).
+\end{equation}
+The distributions match in mean and variance to numerical precision. Mirroring also changes higher odd moments, limiting interpretation to the shape contrast of this pair.
+
+The reference cell discharged at 1C for 360 s from 60\% initial state of charge (SOC), then rested for 3600 s. Five sweeps covered starting SOCs of 40, 60 and 80\% at 1C, and rates of 0.5, 1 and 1.5C at 60\% SOC, sharing the reference sweep. Each used 16 cathode diffusivities $D=xD_0$, with $D_0=4\times10^{-15}$ m$^2$/s and $x=0.5,0.6,\ldots,2.0$. In the rate sweep the pulse duration varied inversely with rate to hold nominal discharged capacity fixed. A separate test at $x=1$ fixed duration at 360 s. We used 15 through-cell nodes per region, 48 radial divisions per particle, 36 size bins per electrode and an IDAKLU solver with relative and absolute tolerances of $10^{-7}$ and $10^{-8}$. Selected runs used 64 radial divisions and 0.5 s output instead of 1 s.
+
+From current interruption we timed the last downward zero crossing $t_V$ of the raw terminal gap $V_A-V_B$. At each matched radius, $t_c(R)$ was the first upward zero crossing of the difference in thickness-averaged cathode surface lithium concentrations, $c_{s,A}(R)-c_{s,B}(R)$. We linearly interpolated between samples and defined the lag as $t_c(R)-t_V$. The twelve matched bins span $0.7\le z<1.3$; ranges across these bins represent variation within one simulated pair.
+\section{Results}
+\subsection{Operating condition and diffusivity}
+Each pair in the 80 main conditions had one downward crossing. At 1C the crossing occurred earliest at 60\% SOC at every sampled diffusivity. Relative to this starting charge, it was 2.00--4.12 s later at 80\% and 15.73--19.73 s later at 40\%. At 60\% SOC and 1C the empirical equation $t_V=955.30/x-141.50$ s gave a root-mean-square error (RMSE) of 1.61 s. Its coefficients transferred poorly to the 0.5C and 1.5C pulses, giving errors of 149.75 and 54.39 s. Fitting the same form separately at each rate on just three factors ($x=0.5,1,2$) predicted the remaining thirteen simulated factors with RMSEs of 6.40 and 1.01 s, respectively.
+\subsection{Cathode surface potential accounts for the reversal}
+The signed sum of positive and negative surface equilibrium potentials, reaction overpotentials, solid and electrolyte ohmic terms, electrolyte concentration overpotential and film terms reconstructed the terminal gap to within $2.2\times10^{-10}$ mV across the rest at $x=0.5,1,2$. This residual checks the accounting. The cathode surface-potential difference crossed zero 0.24, 0.41 and 0.71 s after the respective voltage crossings, all within one original sampling interval.
+
+At $x=1$, both the terminal gap and the cathode surface-potential difference fell by 0.473 mV in the interval $t_V\pm60$ s. We attributed that change to individual bins as $w_{A,i}\Delta U_{A,i}-w_{B,i}\Delta U_{B,i}$, using normalized surface-area weights $w$ and the change in thickness-averaged surface equilibrium potential $\Delta U$. Radii from $1.0R_0$ to $1.3R_0$ contributed $-1.067$ mV; the neighboring band from $0.7R_0$ to $1.0R_0$ opposed that decline with $+0.763$ mV (Fig.~\ref{radius}). The outer bands supplied the balance. The signs and ranking persisted when the time window was halved or doubled.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{radius_attribution.pdf}
+\caption{Signed change by particle-size bin at baseline diffusivity. Opposing contributions sum to a 0.473 mV decrease. Vertical lines separate bands at midpoints between the prescribed peak centers.}\label{radius}
+\end{figure}
+
+\subsection{Matched-radius concentrations cross later}
+All twelve matched radii began with the same surface concentration in A and B. At discharge end, A was lower by 92.7--95.8 mol/m$^3$, and its interfacial current density was less negative by 0.0268--0.0298 A/m$^2$. Those concentration gaps persisted at interruption. Immediately thereafter the currents at $0.825R_0$ became positive in both populations, whereas at $1.175R_0$ they remained negative. This is consistent with internal redistribution at zero applied current.
+
+At $t_V\approx812$ s on the 48-point mesh, A still had about 5 mol/m$^3$ less lithium at the surface at every matched radius. The surface concentrations crossed at 845--846 s (Fig.~\ref{state}). Halving or doubling diffusivity moved the terminal crossing to 1772 or 339 s, respectively, yet lags remained within 32.5--34.0 s in both runs.
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{matched_radius_states.pdf}
+\caption{Thickness-averaged surface lithium and interfacial current differences at matched radii. Dotted lines mark interruption; dashed lines mark the terminal crossing. Each curve represents one radius.}\label{state}
+\end{figure}
+\begin{table}[t]\centering
+\caption{Pulse design and event timing at 60\% starting SOC, baseline diffusivity and 64 radial divisions.}\label{pulse}
+\begin{tabular}{lrrr}\toprule
+Design & Rate (C) & Pulse (s) & Lag across radii (s)\\\midrule
+Equal capacity & 0.5 & 720 & 32.1--33.0\\
+Both designs & 1.0 & 360 & 33.1--33.8\\
+Equal capacity & 1.5 & 240 & 33.4--34.1\\
+Fixed duration & 0.5 & 360 & 34.4--35.3\\
+Fixed duration & 1.5 & 360 & 41.5--42.2\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{pulse} shows that pulse design affected the lag. Under equal-capacity discharge the lag increased slightly with rate at every radius. Refining the radial mesh and output interval changed individual lags by at most 0.0035 s. With fixed duration the lag fell from 0.5C to 1C and then rose at 1.5C. Nominal ending SOC was 55, 50 and 45\%, respectively. This comparison preserves event order while leaving the effects of current and ending SOC coupled.
+\section{Experimental context and limitations}
+We replayed the recorded approximately 5 A discharge of each of three LG M50 cells using the single-size isothermal Chen2020 DFN without retuning \cite{chen,data}. Each cell was initialized fully charged at 25 $^\circ$C, and the applied current was interrupted at the measured time. The measured cells reached 2.500 V; model voltages at that instant ranged from 2.657 to 2.668 V. Measured chamber temperatures averaged about 26.9 $^\circ$C during rest. Scored at one-second intervals, first-minute per-cell RMSE ranged from 128 to 151 mV and two-hour RMSE from 84 to 100 mV. The model underpredicted voltage rise from 1 s to two hours by 64--71 mV. The relaxation discrepancy therefore included both an initial offset and a difference in trajectory.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{chen_1C_benchmark.pdf}
+\caption{Three measured LG M50 cells and the untuned single-size DFN under their recorded discharge histories. The lower panels give model-minus-measured error during rest.}\label{benchmark}
+\end{figure}
+The benchmark (Fig.~\ref{benchmark}) quantifies baseline voltage error on full discharges. Its measurements do not identify the two hypothetical particle populations. Testing the prediction directly would require characterized cathodes and repeatable measurements of the millivolt-scale voltage difference. Testing the ordering of concentration crossings would additionally require size-resolved measurements sensitive to surface lithiation. The calculations assume spherical particles and prescribed distributions; the refinement study covers selected protocols and radii.
+\section{Conclusion}
+In the modeled pair the electrode-level voltage reversed before corresponding particle surface states crossed. The radius decomposition shows how opposing, unequally weighted contributions can reverse the aggregate signal while the discharge-end ordering of the middle-band concentrations persists. This event sequence transferred across the two pulse designs tested, but its timing depended on the protocol. It provides a more discriminating experimental target than agreement with a single relaxation curve.
+\section*{Data and code}
+The scripts, simulation traces and per-radius tables are available at \url{https://github.com/gogobi-projects/nmc811-research}. The experimental data are available separately \cite{data}.
+\begin{thebibliography}{5}
+\bibitem{kirk} T. L. Kirk, C. P. Please, and S. J. Chapman, Physical modelling of the slow voltage relaxation phenomenon in lithium-ion batteries, \emph{J. Electrochem. Soc.}, 2021, doi: 10.1149/1945-7111/ac0bf7.
+\bibitem{fath} M. Fath, P. Heidebrecht, C. Drechsler, and M. Kamlah, Impact of particle size distribution on the rest phase behavior of LIB cathodes -- Model based analysis, \emph{J. Power Sources}, art. 234100, 2024, doi: 10.1016/j.jpowsour.2024.234100.
+\bibitem{grey} V. \v{S}edajov\'{a} et al., Interparticle communication and lithium dynamics in faceted nickel-rich NMC cathodes, \emph{J. Am. Chem. Soc.}, 2026, doi: 10.1021/jacs.5c15171.
+\bibitem{chen} C.-H. Chen et al., Development of experimental techniques for parameterization of multi-scale lithium-ion battery models, \emph{J. Electrochem. Soc.}, 2020, doi: 10.1149/1945-7111/ab9050.
+\bibitem{data} C.-H. Chen et al., Experimental data for Development of Experimental Techniques for Parameterization of Multi-scale Lithium-ion Battery Models, Zenodo, 2020, doi: 10.5281/zenodo.4032561.
+\end{thebibliography}
+\end{document}
