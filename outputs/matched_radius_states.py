@@ -19,8 +19,8 @@ VARIABLES = {
 }
 
 
-def extract(sign, factor=1):
-    sol, duration = solve_protocol(sign, rate=1, soc=.6, mesh=(15,48,36), d_factor=factor)
+def extract(sign, factor=1, rate=1):
+    sol, duration = solve_protocol(sign, rate=rate, soc=.6, mesh=(15,48,36), d_factor=factor)
     pieces = []
     for step, cycle in zip(("discharge","rest"), sol.cycles, strict=True):
         r = cycle["Positive particle sizes [m]"].entries[:,0,0]
@@ -29,7 +29,7 @@ def extract(sign, factor=1):
         source_t = cycle.t - cycle.t[0]
         assert abs(source_t[-1]-times[-1]) < 1e-6
         current = cycle["Current [A]"].entries
-        np.testing.assert_allclose(current, 5 if step == "discharge" else 0, atol=1e-10)
+        np.testing.assert_allclose(current, 5*rate if step == "discharge" else 0, atol=1e-10)
         state = {}
         for key, var in VARIABLES.items():
             raw = cycle[var].entries

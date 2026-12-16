@@ -2,9 +2,9 @@ from concurrent.futures import ProcessPoolExecutor
 from matched_radius_states import extract, crossing, np, pd, OUT
 
 
-def compare(factor):
-    a, va = extract(1, factor)
-    b, vb = extract(-1, factor)
+def compare(factor, rate=1):
+    a, va = extract(1, factor, rate)
+    b, vb = extract(-1, factor, rate)
     pd.testing.assert_index_equal(a.index, b.index)
     delta = (a-b).reset_index()
     tc, count = crossing(np.arange(3601), va-vb)
