@@ -60,3 +60,9 @@ The 80% fit was t = 953.847/x - 136.932 s. The 60% equation's mean signed error 
 At baseline diffusivity we also repeated all three charges with 64 radial points. Refinement moved each absolute crossing about 1 s earlier. The 80%-minus-60% delay changed from 2.915 to 2.931 s, and the 40%-minus-60% delay from 17.081 to 17.115 s. This check supports the charge ordering at baseline diffusivity. Discretization error elsewhere in the sweep and physical accuracy remain separate questions.
 
 The [80% sweep](data/local48_1C_80pct.zip) and [64-point traces](data/local64_1C_D1_SOC.zip) are archived with the [per-factor transfer errors](outputs/transfer80.csv) and [mesh comparison](outputs/soc_mesh.csv). The next independent test is discharge-rate transfer at fixed 60% starting charge and fixed nominal discharged capacity. Pulse duration therefore varies with current.
+
+## 2026-12-15 | Discharge-rate transfer at three diffusivities
+
+At 60% starting charge, the PC ran 0.5C for 720 s and 1.5C for 240 s, holding nominal discharged capacity equal to the reference 1C, 360 s pulse. At each rate the 0.5x, 1x and 2x diffusivity pairs yielded one downward crossing. Compared with matched 1C runs, crossings occurred 132.33–167.54 s earlier at 0.5C and 50.89–57.87 s later at 1.5C. The fixed 1C equation overpredicted the 0.5C times by 129.47–164.64 s and underpredicted the 1.5C times by 53.64–60.76 s. Current and pulse duration both change in this design. Three sampled diffusivities per added rate support a transfer check but leave the intervening curve shape unresolved.
+
+The [rate-transfer table](outputs/rate_transfer_anchors.csv) can be regenerated with `.venv/Scripts/python outputs/rate_transfer_anchors.py`. The [draft results paragraph](outputs/results_draft.md) and [Figure 1](outputs/soc_contrasts.pdf) cover the completed starting-charge comparison.
